@@ -69,6 +69,7 @@ const VahanCitizenServices = () => {
   const [regNo, setRegNo] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
   const [showAdminDropdown, setShowAdminDropdown] = useState(false);
+  const [showInfoBox, setShowInfoBox] = useState(true);
 
   const t = translations[language];
 
@@ -172,11 +173,18 @@ const VahanCitizenServices = () => {
             </div>
           </div>
 
-          <div className="info-box">
-            <span>Info!</span>
-            <span>×</span>
-          </div>
+          {showInfoBox && (
+            <div className="info-box">
+              <span>Info!</span>
 
+              <button
+                className="close-info-btn"
+                onClick={() => setShowInfoBox(false)}
+              >
+                ×
+              </button>
+            </div>
+          )}
           <input
             type="text"
             placeholder={t.inputPlaceholder}
